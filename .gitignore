@@ -1,0 +1,14 @@
+# Personal and system files that should never be published
+Braidboard-progress*.json
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.zip
+
+# Private development files
+tools/
+AGENTS.md
+CLAUDE.md
+*.v

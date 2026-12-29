@@ -1,0 +1,439 @@
+/* Guided routes and annotations */
+#why {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #cdd9e8;
+  max-width: 620px;
+  text-align: center;
+  padding: 7px 14px;
+}
+.drill #message {
+  color: #98ffe1;
+  font-weight: 600;
+}
+.drill #tray:empty {
+  display: none;
+}
+.drill header {
+  justify-content: center;
+}
+.drill header #watch {
+  color: #80f6d6;
+}
+.drill section > button[hidden] {
+  display: none;
+}
+.drill #editor .recommended,
+.drill #tray .recommended {
+  outline: 2px solid #7df9ce;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 18px #76efd033;
+}
+.drill .trail {
+  color: #96ffe3;
+}
+.drill #tray {
+  scroll-padding: 4px;
+}
+@media (max-width: 600px) {
+  .drill header {
+    gap: 4px;
+    padding: 0 3px;
+    height: 48px;
+  }
+  .drill header button {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  #why {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .drill h1 {
+    font-size: 21px;
+  }
+  .drill section div {
+    width: auto;
+  }
+}
+@media (max-height: 539px) {
+  .drill header {
+    height: 36px;
+  }
+  .drill main.bench {
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  }
+  .drill #why {
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: 12px;
+    padding: 2px 6px;
+    line-height: 1.18;
+  }
+  .drill nav {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .drill #message {
+    min-height: 26px !important;
+  }
+}
+
+/* Playback in the board header and the editor */
+.watching header > :not(#playback),
+.watching main nav,
+.watching #editor :is(.trail, .editorNote, .subnote),
+.watching dialog #demoInspect {
+  display: none;
+}
+.watching header {
+  flex: none;
+  height: 60px;
+}
+.watching main.bench {
+  grid-template-columns: 1fr;
+}
+.watching #why,
+.editorNote,
+.stepNote,
+#demoReason {
+  color: #c1d7ed;
+  line-height: 1.35;
+}
+#why details {
+  display: inline-block;
+  margin-left: 6px;
+}
+#why summary {
+  cursor: pointer;
+  color: #7ef1d3;
+  font-weight: bold;
+}
+#why details[open] {
+  display: block;
+}
+#why details p {
+  margin: 2px;
+}
+#message:has(.stepNote) {
+  flex-wrap: wrap;
+}
+.stepNote {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+}
+.editorNote {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+#playback {
+  max-width: 100%;
+  width: 540px;
+  color: #ecf3ff;
+}
+.transport,
+.transport label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.transport label {
+  min-width: 0;
+  flex: 1;
+  max-width: 176px;
+}
+.transport input {
+  width: 100%;
+  min-width: 38px;
+  height: 38px;
+  margin: 0;
+  accent-color: #73eaca;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.transport output {
+  font: 600 13px monospace;
+  min-width: 5ch;
+  text-align: center;
+  color: #91f6dc;
+}
+#playback button {
+  font-size: 14px;
+  padding: 0 10px;
+  min-width: 0;
+  height: 40px;
+  background: #202e40;
+  border: 1px solid #394a60;
+  border-radius: 11px;
+}
+#playback button:hover:not(:disabled) {
+  border-color: #77eed1;
+}
+#playback :is(#demoNext, #demoBack) {
+  font: 24px Arial;
+  width: 40px;
+  padding: 0;
+}
+#playback #demoPlay {
+  background: #7df4d4;
+  color: #0a2a24;
+  width: 70px;
+}
+#demoReason {
+  font-size: 14px;
+  margin-top: 7px;
+  text-align: center;
+}
+#demoReason:empty {
+  display: none;
+}
+dialog:has(#playback) {
+  padding-top: 0;
+}
+dialog #playback {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: auto;
+  background: #1b2330;
+  padding: 10px 0;
+  border-bottom: 1px solid #3a495d;
+  margin-bottom: 12px;
+  width: 100%;
+}
+.watching #editor .recommended {
+  outline: 2px solid #79f7d3;
+}
+@media (max-width: 520px) {
+  .watching header {
+    height: 48px;
+    padding: 0 5px;
+  }
+  .transport,
+  .transport label {
+    gap: 3px;
+  }
+  #playback button {
+    font-size: 12px;
+    height: 36px;
+    padding: 0 5px;
+  }
+  #playback :is(#demoNext, #demoBack) {
+    width: 32px;
+  }
+  #playback #demoPlay {
+    width: 52px;
+    padding: 0;
+  }
+  .transport output {
+    font-size: 11px;
+  }
+  #demoReason,
+  .editorNote,
+  .stepNote {
+    font-size: 12px;
+  }
+}
+@media (max-height: 539px) {
+  .watching header {
+    height: 42px;
+  }
+  dialog #playback {
+    padding: 3px 0;
+  }
+  .watching #editor .work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .watching #editor .branchlist,
+  .watching #editor .magnify {
+    display: none;
+  }
+  .watching #editor .viewport svg {
+    height: 100px;
+  }
+  #demoReason {
+    font-size: 12px;
+    margin: 2px;
+  }
+}
+
+/* The quick start: a ring on the real control and a card beside it */
+#tour {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 100;
+  color: #eef5ff;
+}
+#tour.plain {
+  background: #060b13a8;
+}
+#tour [hidden] {
+  display: none;
+}
+.tourRing {
+  position: absolute;
+  border: 3px solid #7dffdb;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 200vmax #060b1394,
+    0 0 26px #5cf4cc88;
+}
+.tourRing.nudge {
+  animation: tourNudge 0.4s;
+}
+@keyframes tourNudge {
+  35% {
+    border-color: #ffd37a;
+    transform: scale(1.05);
+  }
+}
+.tourFinger {
+  position: absolute;
+  left: -21px;
+  top: -21px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff70;
+  border: 3px solid #fff;
+}
+.tourCard {
+  position: absolute;
+  box-sizing: border-box;
+  width: min(330px, calc(100vw - 20px));
+  padding: 10px 14px 14px;
+  background: #203046;
+  border: 1px solid #5c7596;
+  border-radius: 18px;
+  box-shadow: 0 14px 44px #000a;
+  pointer-events: auto;
+  text-align: left;
+}
+.tourCard:focus {
+  outline: none;
+}
+.tourCard.end {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.tourCard.good {
+  border-color: #7dffdb;
+}
+.tourTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tourTop small {
+  color: #8ff3d6;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+#tour button {
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  font-size: 14px;
+  justify-content: center;
+  border-radius: 12px;
+  background: #2d4059;
+  border: 1px solid #4b617e;
+  color: #eef5ff;
+}
+#tour button:disabled {
+  opacity: 0.4;
+}
+#tour .tourExit {
+  width: 44px;
+  padding: 0;
+  margin: -4px -8px -4px 0;
+  background: none;
+  border: 0;
+}
+.tourExit svg {
+  width: 20px;
+}
+.tourBar {
+  height: 4px;
+  border-radius: 2px;
+  background: #3a4d68;
+  overflow: hidden;
+}
+.tourBar i {
+  display: block;
+  height: 100%;
+  background: #7dffdb;
+  transition: width 0.3s;
+}
+.tourCard b {
+  display: block;
+  margin: 11px 0 4px;
+  font-size: 17px;
+  color: #fff;
+}
+#tour .tourCard p {
+  text-align: left;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.42;
+  color: #d3e0f0;
+}
+.tourButtons {
+  display: flex;
+  gap: 8px;
+}
+.tourButtons button:first-child {
+  margin-right: auto !important;
+}
+#tour .tourNext {
+  background: #7df4d4;
+  border-color: #7df4d4;
+  color: #0a2a24;
+  font-weight: 700;
+}
+@media (max-height: 539px) {
+  .tourCard {
+    padding: 4px 12px 8px;
+  }
+  .tourCard b {
+    margin: 4px 0 2px;
+    font-size: 15px;
+  }
+  #tour .tourCard p {
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  #tour button {
+    height: 36px;
+  }
+}
+.hub .quickstart {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: space-between;
+  color: #ffdc93;
+  background: #2a2a2b;
+  border: 1px solid #75623a;
+}
+.quickstart small {
+  font-weight: 400;
+  color: #d9ccb0;
+}

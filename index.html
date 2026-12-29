@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+  /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Braidboard • Circuit puzzles</title>
+  <meta name="description" content="Route the signal and light the circuit. 40 logic puzzle boards, a hands-on learning path and a new daily puzzle. Free, offline and private." />
+  <meta name="theme-color" content="#0e151e" /><link rel="icon" href="assets/images/icon.svg" /><link
+    rel="apple-touch-icon"
+    href="assets/images/icon192.png"
+  /><link rel="manifest" href="manifest.webmanifest" /><link
+    rel="stylesheet"
+    href="styles/style.css"
+  /><link rel="stylesheet" href="styles/release.css" /><link rel="stylesheet" href="styles/inspect.css" />
+  <link rel="stylesheet" href="styles/tutorial.css" />
+  <header>
+    <button id="menuBtn" data-i="menu" aria-label="Main menu" onclick="home()"></button>
+    <strong
+      ><svg width="43" height="34" viewBox="30 74 452 364">
+        <g fill="none">
+          <path
+            d="M80 176C160 176 176 336 256 336S352 176 432 176"
+            stroke="#73f5cf"
+            stroke-width="44"
+          />
+          <path
+            d="M80 336C160 336 176 176 256 176S352 336 432 336"
+            stroke="#10151e"
+            stroke-width="84"
+          />
+          <path
+            d="M80 336C160 336 176 176 256 176S352 336 432 336"
+            stroke="#50bbff"
+            stroke-width="44"
+          />
+          <path d="M256 336C336 336 352 176 432 176" stroke="#10151e" stroke-width="84" />
+          <path d="M256 336C336 336 352 176 432 176" stroke="#73f5cf" stroke-width="44" />
+        </g>
+        <g fill="#10151e" stroke-width="24">
+          <g stroke="#73f5cf">
+            <circle cx="80" cy="176" r="34" />
+            <circle cx="432" cy="176" r="34" />
+          </g>
+          <g stroke="#50bbff">
+            <circle cx="80" cy="336" r="34" />
+            <circle cx="432" cy="336" r="34" />
+          </g>
+        </g></svg
+      >BRAIDBOARD</strong
+    >
+    <a id="build" href="build.html">Build</a>
+    <button class="courseButton" onclick="courseMenu()">Tutorial</button
+    ><button class="boardsButton" onclick="boards()" data-i="grid">Boards</button
+    ><button onclick="handbook()" data-i="book" aria-label="Field guide">
+      <span>Field guide</span>
+    </button>
+  </header>
+  <div id="home" hidden></div>
+  <main>
+    <section>
+      <button data-i="left" aria-label="Previous board" onclick="start(n - 1)"></button>
+      <div>
+        <small id="count"></small>
+        <h1></h1>
+      </div>
+      <button data-i="right" aria-label="Next board" onclick="start(n + 1)"></button>
+    </section>
+    <nav aria-label="Board controls">
+      <button aria-label="Zoom out" data-i="minus" onclick="zoom(1 / 1.35)"></button
+      ><output id="scale">100%</output
+      ><button aria-label="Zoom in" data-i="plus" onclick="zoom(1.35)"></button
+      ><button onclick="zoom(0)">Fit</button><button onclick="tidy()" class="tidy">Tidy</button
+      ><button id="teach" onclick="coached && !won ? freePlay() : lesson()">Guide</button>
+    </nav>
+    <div id="stage" class="lab"><svg id="panel" role="group" aria-label="Circuit board"></svg></div>
+    <div id="message" role="status"></div>
+    <footer>
+      <button data-i="undo" onclick="undo()" id="undo">Undo</button
+      ><button id="redo" onclick="redo()">Redo</button
+      ><button data-i="reset" onclick="reset()">Reset</button
+      ><button data-i="bulb" onclick="hint()">Hint</button>
+    </footer>
+  </main>
+  <dialog>
+    <button
+      id="close"
+      aria-label="Close"
+      data-i="close"
+      onclick="this.parentNode.close()"
+    ></button>
+    <article></article>
+  </dialog>
+  <script src="js/lab.js"></script>
+  <script src="js/boards.js"></script>
+  <script src="js/display.js"></script>
+  <script src="js/tutorial/tutor.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/workbench.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/inspect.js" defer></script>
+  <script src="js/engine.js"></script>
+  <script src="js/saves.js"></script>
+  <script src="js/tutorial/tour-steps.js"></script>
+  <script src="js/tutorial/tour.js"></script>
+  <script src="js/par.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/tutorial/path.js"></script>
+  <script src="js/tutorial/annotations.js"></script>
+  <script src="js/tutorial/course.js"></script>
+  <script src="js/cheer.js"></script>
+  <script src="js/release.js"></script>
+  <script src="js/game.js"></script>
+</html>

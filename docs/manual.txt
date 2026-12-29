@@ -1,0 +1,169 @@
+BRAIDBOARD   /   Edition 1.7.2
+40 campaign boards, 76 practice circuits and a daily puzzle • offline • no installation
+
+Inspect hardware with the magnifying glass beside the board number.
+Tap Enlarge on a lesson or case, Inspect during a demo or edit, or any
+signal picture in the field guide. Pinch, scroll or use + and − to zoom.
+Drag to pan. Tap a core or choose its labeled row to explore it. Fit resets
+the view. The back arrow returns one layer and Done resumes play.
+
+Unzip the folder and open index.html in a modern browser. Keep the
+folders and files together. Choose Light your first circuit for the guided tour.
+Use Boards to revisit the original nine or jump to any challenge.
+Learn and Build keep separate drafts and completion marks in this
+browser when local storage is available. Local file storage may depend
+on the browser and the exact folder. Undo history lasts for the current board visit.
+
+QUICK START
+Quick start on the main menu is a hands-on tour of the app. It rings one
+real button at a time and waits for you to use it. Do it for me completes
+a step, Back repeats one and the cross leaves. The tour uses a practice
+copy, so your boards, records and settings stay as they are. Replay it
+from the main menu, Settings or the field guide. The Learning path is
+separate and teaches the puzzles.
+
+HOME AND PROGRESS
+Choose Learn or Build for a list of boards. Continue reopens your last
+board. The menu button returns home. Tap Live · Stats for your record.
+Build favors fewer placed parts, then fewer wires. No timer runs.
+Choose Stats in Build for the same details.
+
+STARS AND PAR
+Par is the fewest parts found so far for a Build board. Any working
+circuit earns one star. Come close to par for two. Match it for three.
+A Forge and its Test count as one part. Unwired parts count too, so
+remove spares. Par is a best known answer, so you may beat it.
+Your stars land on the screen when the signal arrives. Tap to skip.
+
+DAILY PUZZLE
+Home offers one new Build puzzle a day, the same for everyone. It
+starts gently on Monday and gets harder toward the weekend. Copy result
+puts a short summary without spoilers on your clipboard. On a phone
+the button may say Share instead. Your total
+counts puzzles solved and never goes down if you miss a day. The
+puzzles repeat after twelve weeks.
+Settings controls sound, haptics, motion and contrast. Use Download
+backup and Restore from file to move progress between browsers.
+Restoring replaces existing data after confirmation. If your browser
+blocks local saving, download a backup before changing pages.
+For reliable shared progress between pages, use a hosted copy or run
+python3 -m http.server 8000 --bind 127.0.0.1
+from the extracted folder and visit http://127.0.0.1:8000/
+Use that same address each time. Local files and hosted games may have
+separate saves. The game has no account system or remote save server.
+
+TUTORIAL AND FIELD GUIDE
+Start with Light your first circuit. Tap the filled ring, then the +
+on the Receiver. Each new skill has a guided circuit and a second
+circuit with fresh colors. Follow the mint outline to choose parts,
+configure the editor and wire the sockets. A filled output can send
+as many copies as you need. Use Undo to step back after a change.
+
+Watch demo temporarily sets aside your attempt and plays a route.
+Each note explains why the next step helps. Open Plan in guided play
+to review the route. Use the speed slider for 0.5× to 2× playback.
+Tap Pause to unlock the arrows, including inside the editor. Use Play
+to resume or Finish at the last step. Inspect holds your place.
+Tap Stop or wait for the demo to finish to get your work back. Watching
+alone does not light a skill. Try it yourself starts with guidance
+off. Choose Guide me whenever you need the next step.
+
+Select Learning path for any lesson, or Walkthroughs for the 26
+original campaign tutorials. You can always jump into Learn with
+the parts laid out, or Build with the whole tray. Progress is local.
+Tutorial circuits start fresh when reopened. Finished lessons are
+remembered. Progress on the path counts the second circuit of each
+pair, even if you used guidance. Skill review offers a rotating
+review of skills you already earned. No streaks expire.
+
+Haptics require a browser and device that support vibration. Turn
+off Sound effects or Haptics independently. Reduce motion shows
+the reward without movement or confetti. Watch demo runs only when
+requested.
+
+Choose Field guide or tap the book to search the field guide. Select
+This board to revisit the current instructions. Open guide.html
+directly to read or print the complete illustrated guide offline.
+
+BUILD
+Select Build to attempt the current goal on an empty workbench. Or
+open build.html to start directly in Build. Tap Learn to return to
+the same challenge with a guided layout. Supplies and goals are fixed
+for each challenge. You choose the machinery and every connection.
+In the first nine challenges a supplied Relay becomes a cartridge.
+Run it with a Driver. Try Board 4 for a first independent challenge.
+
+Tap or drag a component from the tray. On a phone, swipe the tray
+sideways to reach more components. Drag a case anywhere, even over another
+one. Drag a wire to bend it or its input end to move it. Tap a case to inspect or remove it. Draw a wire between ports or tap the output
+and then the input. A driver accepts a cartridge first, then a feed.
+Nullifiers run in Drivers too. Use the same output repeatedly.
+Tap a wired input to disconnect. Tidy arranges only your own parts
+by their dependencies. Undo and Redo include layout changes and Reset.
+
+A Forge creates a matching Test. Choose what to borrow. The Forge takes
+the result and seals that letter. Open letters cannot reach a Receiver.
+Choose the unused option for Flux L or R, the requested signal for a
+Reactor and the parameters for violet parts. Select a compound shape
+to specify its two parts recursively. Example pictures use coral and
+blue as placeholders. No permanent Source can be created from the tray.
+
+LIVE SIGNAL EDITOR
+In Build, try Board 31 and select Forklift. Pick Braid, coral, blue
+and mint. The two copies of each parameter change together. Tap the
+Left core row and choose gold. The other core and Signal B remain
+intact. Tap Signal A and Swap to reverse its two sides.
+
+The mint outline marks the current choice. Question marks are open
+slots. IN marks a signal supplied later by a wire. Tap a part of the
+preview or its row to revisit it. Scroll the parts list for deeper
+layers. Enlarge part focuses the preview on just your selection.
+Show all returns to the full picture.
+
+Changing a compound case to a different compound keeps both children.
+Choosing a single core replaces the selected branch. Clear reopens
+that slot. Undo and Redo work within the editor until you place or
+apply. Cancel discards the draft. Board Undo restores a committed edit.
+
+Tap a placed Forge, Test, Flux loader, Reactor or violet device and
+choose Edit. Review the list of affected connections before applying.
+Other devices take their shape from the wires. Inspect a case and
+follow an input back to its source to change an earlier choice.
+A faded output shows an expected shape and stays inactive until wired.
+
+LEARN
+
+Drag from a filled output to an input, or tap output and input in turn.
+Outputs are reusable. Select the same output again to cancel. Tap a
+connected input to unplug. Undo restores downstream wires. Use Hint to
+mark a link from a reference solution. Crossings have no effect.
+Tap any device case to inspect it. Drag cases and wires wherever you like.
+Tidy puts them back in order. The book explains the current board.
+Every fresh board opens with illustrated instructions. Choose
+Guide my wires for a walkthrough that waits for your taps. Follow
+the thick mint ring. End guide lets you continue on your own. Guide
+reopens the lesson. Replay wiring restarts a completed circuit.
+
+Use + and - to change the board scale, up to 800%. Fit shows the
+whole circuit. Drag empty space to pan. On a long route, tap the output,
+pan, then tap the input. The guided camera follows the active socket.
+For small nested symbols tap the device, then a signal, then any
+subcomponent. Back moves up one layer. The book contains a symbol key.
+
+01–09  Foundations. Adaptive braids, projections, fixed Relays, reuse.
+10–14  Workshop. A Driver runs a cartridge. A temporary Test Feed has
+       a letter. A Forge with the same letter seals the result into a
+       cartridge. Open test letters cannot reach a Receiver.
+15–18  Flux. Load one channel or build cartridges for both alternatives.
+19–23  Void, Reactors and two-way Couplers.
+24–26  Nested cases, shared feeds and two-way interlocks.
+27–32  Each board introduces one violet component.
+33–40  Rebuild one device using another. Finish with Closed loop.
+
+Workshop devices have preconfigured signatures. Read their inputs
+top to bottom on wide screens and left to right in portrait. A dashed
+amber casing means Flux. Blue chevrons indicate a cartridge. The
+pink ring is Void. A mint double arrow carries both directions.
+The extra violet supply is a cartridge or a signal. Use a Driver to
+apply a cartridge. Learn uses preset signals. Build lets you choose them.
+
