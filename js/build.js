@@ -48,7 +48,13 @@ function snapshot() {
   return JSON.stringify(state)
 }
 function loadBoard(i) {
-  n = isDaily ? -1 : ((i % 40) + 40) % 40
+  i = (i + levels.length) % levels.length
+  if (!isDaily && !training && isLocked(i)) {
+    // Opened from a link with nothing behind it: fall back to the last open board.
+    if (n == null) loadBoard(vaultRule.from - 1)
+    return vaultDoor()
+  }
+  n = isDaily ? -1 : i
   enterBoard()
   spec = isDaily ? dailyPuzzle(today) : drill || challenge(n)
   closeBox()
@@ -66,15 +72,20 @@ function loadBoard(i) {
     }
   } catch {}
   portrait = state.vertical
-  if (!training) $('#build').href = 'index.html#' + (isDaily ? 'home' : n)
+  if (!training) {
+    $('#build').href = 'index.html#' + (isDaily ? 'home' : n)
+    $('#build').hidden = !isDaily && !learnBoards.includes(n)
+    $('#nudge').hidden = isDaily
+  }
   $('#count').textContent = isDaily
     ? spec.level.toUpperCase() + ' · PAR ' + spec.par
-    : 'BUILD  ' + num(n) + ' / 40' + (training ? '' : ' · PAR ' + pars[n])
+    : 'BUILD  ' + num(n) + ' / ' + levels.length + (training ? '' : ' · PAR ' + pars[n])
+  if (!training && !isDaily) $('#count').insertAdjacentHTML('beforeend', gemMark(n))
   $('h1').textContent = spec.title
-  $('#tray').innerHTML = (drill ? spec.tools : [...(spec.law ? [spec.law] : []), ...toolsList])
+  $('#tray').innerHTML = (drill ? spec.tools : [...(spec.laws || []), ...toolsList])
     .map(
       (name) =>
-        `<button data-tool="${name}" class="${name === spec.law ? 'violet' : ''}">${partIcon(name)}<span>${name}</span></button>`,
+        `<button data-tool="${name}" class="${laws[name] ? 'violet' : ''}">${partIcon(name)}<span>${name}</span></button>`,
     )
     .join('')
   ratio = 0
@@ -127,9 +138,65 @@ function helpBuild() {
  <p>Connect a filled output to a + socket. Tap both ends or drag. Tap a connected input to unplug it. You can draw again from any output. Tidy sorts your existing parts by connection order. Parts and wires can go anywhere, even on top of each other. Drag a wire to bend it.</p>
  <p>Read inputs from ${portrait ? 'left to right' : 'top to bottom'}. Driver takes a cartridge first, then its feed. It also runs Nullifiers. Switchboard takes Flux, left route, right route. Coupler takes opposite routes.</p>
  <p>Forge adds a matching Test. Pick the borrowed signal and feed your result into the Forge. Flux loaders ask for the unused option. Reactor asks for its output. Choose a compound shape to fill in its two parts.</p>
- ${spec.law ? '<p>The violet part is ' + spec.law + '. ' + captions[spec.law] + ' Choose the signal types when you add it.</p>' : ''}
+ ${(spec.laws || []).map((k) => `<p><b>${k}</b> is violet. ${captions[k]} Choose the signal types when you add it.</p>`).join('')}
+ <p>Point at a part in the tray, or touch and hold it, to see what it takes and makes.</p>
  <p>In the signal editor, tap any row or outlined part to change it. Swap reverses the selected pair. A question mark is an unfinished choice. IN is supplied by a wire. Tap a placed device and choose Edit to revise its settings. In Scope, follow a connected input back to the part that supplied it.</p>
- <p>Learn opens the guided version. The two layouts save separately when local storage is available.</p><button class="go" onclick="closeBox()">Back to the board</button>`)
+ <p>Some boards have a guided Learn version too. The two layouts save separately when local storage is available.</p><button class="go" onclick="closeBox()">Back to the board</button>`)
+}
+// Help in two steps: a thought to start from, then the parts of one build at par.
+function nudge() {
+  const open = !!kitDays()[n]
+  show(
+    `<small>BOARD ${num(n)} · HINT</small><h2>${spec.title}</h2><p>${spec.tip}</p>${gemNote()}` +
+      (open
+        ? kitList()
+        : `<h3>Still stuck?</h3><p>See which parts one build at par uses. You still do the wiring.${boardStars(n) === 3 ? '' : ' Your stars stop at two until you solve this board again on another day.'}</p><button onclick="openKit()">Show me the parts</button>`) +
+      `<button class="go" onclick="closeBox()">Back to the board</button><button onclick="helpBuild()">How Build works</button>`,
+  )
+}
+function kitList() {
+  const items = kits[n].split(', ').map((s) => /^(?:(\d+) )?(.+)$/.exec(s))
+  return (
+    '<h3>Parts for this build</h3><div class="kit">' +
+    items
+      .map(
+        ([, k = 1, name]) =>
+          `<span class="${laws[name] ? 'violet' : ''}">${partIcon(name)}${name}<b>× ${k}</b></span>`,
+      )
+      .join('') +
+    '</div><p>Each Forge brings its own Test.</p>'
+  )
+}
+function openKit() {
+  if (boardStars(n) < 3)
+    saves['braidboard.kits'] = JSON.stringify({ ...kitDays(), [n]: today })
+  nudge()
+  if (!kitDays()[n]) $('article h3').previousElementSibling.insertAdjacentHTML('afterend', kitList())
+}
+// A small card with a tray part's inputs and outputs: on hover, on keyboard focus,
+// or when a finger rests on the part.
+let peekTimer
+function peek(tile) {
+  clearTimeout(peekTimer)
+  $('#peek')?.remove()
+  if (!tile?.isConnected) return
+  const name = tile.dataset.tool,
+    shape = partShape(name),
+    [whole] = shape[1],
+    // Violet cartridges do their work inside a Driver, so show what goes in and out there.
+    run = laws[name] && whole[0] === '>',
+    [ins, outs] = run ? parts(whole).map((t) => [t]) : shape,
+    picture = (t) => `<svg viewBox="-68 -41 136 82">${sig(t, 0, 0, 43)}</svg>`,
+    side = (list, word) => `<div><small>${word}</small>${list.map(picture).join('')}</div>`
+  const el = document.createElement('div')
+  el.id = 'peek'
+  el.setAttribute('role', 'tooltip')
+  el.innerHTML = `<b>${name}</b><div class="flow">${ins.length ? side(ins, 'TAKES') + '<span>→</span>' : ''}${side(outs, 'MAKES')}</div>${run ? '<p>A cartridge. Run it in a Driver.</p>' : ''}<p>${captions[name]}</p>`
+  document.body.append(el)
+  const r = tile.getBoundingClientRect()
+  el.style.left =
+    Math.max(8, Math.min(innerWidth - el.offsetWidth - 8, r.x + r.width / 2 - el.offsetWidth / 2)) + 'px'
+  el.style.top = Math.max(8, r.y - el.offsetHeight - 10) + 'px'
 }
 // A tap finds an open spot near the middle. A drag puts the part exactly where it lands.
 function freePlace({ x, y, exact }) {
@@ -175,7 +242,7 @@ function add(name, params, point) {
       tag,
     })
     create('Forge', x + (portrait ? 0 : 119), y + (portrait ? 78 : 0), { tag, bind: t.id })
-  } else create(name, x, y, spec.law === name ? { params } : { type: params[0] })
+  } else create(name, x, y, laws[name] ? { params } : { type: params[0] })
   closeBox()
   update(before)
   const m = state.items.at(-1)
@@ -297,7 +364,7 @@ function render() {
   $('#back').disabled = !undoStates.length
   $('#forward').disabled = !redoStates.length
   if (won)
-    msg.innerHTML = '<b>Circuit live!</b><button onclick="loadBoard(n+1)">Next →</button>'
+    msg.innerHTML = '<b>Circuit live!</b>'
   else
     msg.textContent = selected
       ? 'Tap a ringed input to connect. Tap the output again to cancel.'
@@ -382,6 +449,24 @@ function begin(e) {
   } else if (key && !selected && state.links[ports[key].id] != null) gesture.end = ports[key].id
 }
 panel.addEventListener('pointerdown', begin)
+const trayTile = (e) => e.target.closest?.('[data-tool]')
+const soon = (tile, ms) => {
+  clearTimeout(peekTimer)
+  peekTimer = setTimeout(() => peek(tile), ms)
+}
+$('#tray').addEventListener('pointerover', (e) => {
+  if (e.pointerType === 'mouse' && !gesture) trayTile(e) ? soon(trayTile(e), 180) : peek()
+})
+$('#tray').addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && peek())
+// Tabbing to a part can scroll the tray. Its card follows.
+$('#tray').addEventListener('scroll', () => peek($('#tray [data-tool]:focus-visible')))
+$('#tray').addEventListener('contextmenu', (e) => e.preventDefault())
+$('#tray').addEventListener('focusin', (e) => trayTile(e)?.matches(':focus-visible') && peek(trayTile(e)))
+$('#tray').addEventListener('focusout', () => peek())
+$('#tray').addEventListener('pointerdown', (e) => {
+  peek()
+  if (e.pointerType !== 'mouse' && trayTile(e)) soon(trayTile(e), 380)
+})
 $('#tray').addEventListener('pointerdown', begin)
 $('#tray').addEventListener('click', (e) => {
   let b = e.target.closest('button')
@@ -393,6 +478,7 @@ window.addEventListener('pointermove', (e) => {
   if (!g || g.id !== e.pointerId) return
   if (Math.hypot(e.clientX - g.x, e.clientY - g.y) > 5) g.moved = true
   if (!g.moved) return
+  if (g.tool) peek()
   let q = loc(e)
   // Dragging a connected input picks up that end of the wire.
   if (g.end && !g.from) {
@@ -415,6 +501,10 @@ window.addEventListener('pointerup', (e) => {
   let q = loc(e)
   if (g.tool) {
     lastTool = Date.now()
+    // A finger that rested on the part was reading its card, not placing it.
+    const read = !g.moved && e.pointerType !== 'mouse' && !!$('#peek')
+    peek()
+    if (read) return
     render()
     const r = stage.getBoundingClientRect(),
       inside =
@@ -455,6 +545,7 @@ window.addEventListener('pointerup', (e) => {
   }
 })
 window.onpointercancel = () => {
+  peek()
   if (gesture) {
     state = JSON.parse(gesture.before)
     gesture = null
@@ -489,7 +580,7 @@ else
   loadBoard(
     training
       ? chapter.board - 1
-      : boardID(Number(location.hash.slice(1)))
+      : location.hash && boardID(Number(location.hash.slice(1)))
         ? Number(location.hash.slice(1))
         : 0,
   )

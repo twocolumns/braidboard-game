@@ -2,19 +2,22 @@
 const inBuild = !!document.querySelector('.bench')
 const saveKeys = [
   'braidboard.boards',
-  'braidboard.tutorial.1',
+  'braidboard.tutorial.2',
   'braidboard.resume',
   'braidboard.settings',
   'braidboard.scores',
   'braidboard.daily',
   'braidboard.tour',
-  ...Array.from({ length: 40 }, (_, i) =>
+  'braidboard.gems',
+  'braidboard.kits',
+  ...Array.from({ length: levels.length }, (_, i) =>
     ['learn', 'build', 'live', 'layout'].map((s) => 'braidboard.' + s + '.' + i),
   ).flat(),
 ]
 // The game was called Wired before its public release. Carry those saves over.
+// tutorial.1 used older lesson numbers. course.js converts it.
 const formerNames = new Map(
-  saveKeys.map((k) => [
+  [...saveKeys, 'braidboard.tutorial.1'].map((k) => [
     k === 'braidboard.boards' ? 'wiredBoards' : k.replace('braidboard.', 'wired.'),
     k,
   ]),
@@ -96,7 +99,7 @@ function backup() {
   // A first-run export must be importable even before the first move.
   if (!Object.keys(data).length) data['braidboard.settings'] = { ...options }
   const url = URL.createObjectURL(
-    new Blob([JSON.stringify({ format: 'braidboard-1', data }, null, 2)], {
+    new Blob([JSON.stringify({ format: 'braidboard-2', data }, null, 2)], {
       type: 'application/json',
     }),
   )
@@ -106,12 +109,13 @@ function backup() {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 5000)
 }
-const boardID = (i) => Number.isInteger(i) && i >= 0 && i < 40
+const boardID = (i) => Number.isInteger(i) && i >= 0 && i < levels.length
 const plain = (x) => x && typeof x === 'object' && !Array.isArray(x)
 function checkLearn(i, s) {
   if (!boardID(i) || !plain(s)) return false
-  const b = catalog[i - 9]
-  if (b) {
+  const b = levels[i]
+  if (!b.list && !b.layout) return false
+  if (b.list) {
     for (const [d, o] of Object.entries(s)) {
       if (
         typeof o !== 'string' ||
@@ -132,7 +136,7 @@ function checkLearn(i, s) {
     }
     return !inspect(b, s).bad.length
   }
-  const parts = foundationNodes(levels[i][2])
+  const parts = foundationNodes(b.layout)
   for (let [d, o] of Object.entries(s)) {
     if (
       typeof o !== 'string' ||
@@ -156,7 +160,9 @@ function checkLearn(i, s) {
 // A Learn arrangement: how far each part has moved, its layer, and any bent wires.
 function checkLayout(i, s) {
   const near = (v) => Number.isFinite(v) && Math.abs(v) <= 1e5
-  const count = (catalog[i - 9]?.list || foundationNodes(levels[i][2])).length
+  const b = levels[i]
+  if (!b.list && !b.layout) return false
+  const count = (b.list || foundationNodes(b.layout)).length
   return (
     plain(s) &&
     Object.keys(s).sort().join() === 'tall,wide' &&
@@ -203,7 +209,7 @@ function validateData(data) {
   if (!plain(data)) return false
   for (let [k, v] of Object.entries(data)) {
     if (!saveKeys.includes(k)) return false
-    if (k === 'braidboard.boards' || k === 'braidboard.tutorial.1') {
+    if (k === 'braidboard.boards' || k === 'braidboard.tutorial.2') {
       if (
         !Array.isArray(v) ||
         !v.every((i) =>
@@ -226,7 +232,8 @@ function validateData(data) {
         !plain(v) ||
         Object.entries(v).some(
           ([id, item]) =>
-            !/^(learn|build)\.(\d|[1-3]\d)$/.test(id) ||
+            !/^(learn|build)\.(0|[1-9]\d?)$/.test(id) ||
+            !boardID(+id.split('.')[1]) ||
             !plain(item) ||
             Object.keys(item).length !== 2 ||
             !Object.hasOwn(item, 'wires') ||
@@ -237,6 +244,17 @@ function validateData(data) {
         return false
     } else if (k === 'braidboard.daily') {
       if (!checkDaily(v)) return false
+    } else if (k === 'braidboard.gems') {
+      if (!Array.isArray(v) || !v.every((i) => Number.isInteger(i) && Object.hasOwn(gemPars, i)))
+        return false
+    } else if (k === 'braidboard.kits') {
+      if (
+        !plain(v) ||
+        !Object.entries(v).every(
+          ([i, day]) => /^\d\d?$/.test(i) && boardID(+i) && Number.isSafeInteger(day) && day > 0,
+        )
+      )
+        return false
     } else if (k.includes('.live.')) {
       if (v !== 1) return false
     } else if (k === 'braidboard.tour') {
@@ -248,6 +266,22 @@ function validateData(data) {
     } else if (!checkBuildSave(+k.split('.')[2], v)) return false
   }
   return true
+}
+// Older versions had other lesson numbers and a Learn version of every board.
+// Convert what still makes sense and drop circuits whose board has changed.
+const newLesson = (i) => (i >= 26 ? i - 26 + pathStart : -1)
+function modernize(old) {
+  const data = {}
+  for (let [k, v] of Object.entries(old)) {
+    if (k === 'braidboard.tutorial.1' && Array.isArray(v)) {
+      k = 'braidboard.tutorial.2'
+      v = v.map(newLesson).filter((i) => i >= 0)
+    }
+    if (/^braidboard\.(learn|layout|build)\.\d+$/.test(k) && saveKeys.includes(k))
+      if (!validateData({ [k]: v })) continue
+    data[k] = v
+  }
+  return data
 }
 let toRestore
 async function readBackup(file) {
@@ -261,7 +295,11 @@ async function readBackup(file) {
         Object.entries(data).map(([k, v]) => [formerNames.get(k) ?? k, v]),
       )
     }
-    if (format !== 'braidboard-1' || !Object.keys(data).length || !validateData(data))
+    if (format === 'braidboard-1' && plain(data)) {
+      format = 'braidboard-2'
+      data = modernize(data)
+    }
+    if (format !== 'braidboard-2' || !Object.keys(data).length || !validateData(data))
       throw Error()
     toRestore = data
     confirmData(true)
@@ -365,14 +403,15 @@ function checkBuildSave(i, s, spec = boardID(i) && challenge(i)) {
       return false
     if ((m.name === 'Test' || m.name === 'Forge') !== !!m.tag) return false
     if (m.name === 'Forge' ? !Number.isSafeInteger(m.bind) : m.bind != null) return false
-    if (m.name !== spec.law && m.params != null) return false
+    const violet = !!spec.laws?.includes(m.name)
+    if (!violet && m.params != null) return false
     if (m.tag != null && typeof m.tag !== 'string') return false
     if (m.tag && !/^[A-Z][0-9]*$/.test(m.tag)) return false
     if (m.type != null && !validType(m.type)) return false
     if (i < state.items.length) {
       let a = state.items[i]
       if (m.fixed !== true || m.name !== a.name || m.type !== a.type || m.id !== i) return false
-    } else if (m.name === spec.law && spec.law) {
+    } else if (violet) {
       if (
         !Array.isArray(m.params) ||
         m.params.length !== laws[m.name].signature.length ||

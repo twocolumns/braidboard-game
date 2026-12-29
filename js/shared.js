@@ -25,66 +25,9 @@ document
         '"/></svg>',
     ),
   )
-// Rows contain sources, fixed relay cartridges, adaptive machines and receivers.
-// Each solution entry connects output i (or i.1) to input j (or j.1).
-const levels = [
-  [
-    'First contact',
-    'Connect gold to LEFT and mint to RIGHT.',
-    'R B / RY BG / + / YG',
-    '0>2 1>3 2>4 3>4.1 4>5',
-    2,
-  ],
-  [
-    'Relay race',
-    'Turn coral into mint using the right Relays.',
-    'R / RB RY / YG / G',
-    '0>2 2>3 3>4',
-  ],
-  [
-    'Double duty',
-    'Draw two wires from the same Source.',
-    'B / BR BY / + / YR',
-    '0>1 0>2 2>3 1>3.1 3>4',
-  ],
-  [
-    'Crossed wires',
-    'Unbraid the cable and reverse its cores.',
-    'RB / - / + / BR',
-    '0>1 1.1>2 1>2.1 2>3',
-  ],
-  [
-    'Split shift',
-    'Light both Receivers. LEFT carries the left core.',
-    'YG / - / GB YR / B R',
-    '0>1 1.1>2 1>3 2>4 3>5',
-  ],
-  [
-    'Encore',
-    'Reuse a Relay output to fill both slots.',
-    'G / GB GR / + / BB',
-    '0>1 1>3 1>3.1 3>4',
-  ],
-  [
-    'Inside job',
-    'Build the inner braid first. Keep the sheath intact.',
-    'R B G / + / + / R(BG)',
-    '1>3 2>3.1 0>4 3>4.1 4>5',
-  ],
-  [
-    'Mirror image',
-    'Swap the cores of the coral and blue pair. The other pair is ready to join.',
-    'RB GY / - / + / + / (GY)(BR)',
-    '0>2 2.1>3 2>3.1 1>4 3>4.1 4>5',
-  ],
-  [
-    'Two of a kind',
-    'Power both Receivers with a shared signal.',
-    'RB / - / RG BY / + + / YG GG',
-    '0>1 1>2 1.1>3 3>4 2>4.1 2>5 2>5.1 4>6 5>7',
-  ],
-]
-levels.push(...catalog.map((b) => [b.title, b.tip]))
+const levels = catalog
+// Learn has the boards that introduce something new. The rest are Build only.
+const learnBoards = levels.flatMap((b, i) => (b.list || b.layout ? [i] : []))
 const colors = { R: '#ff6576', B: '#50bbff', Y: '#ffcb58', G: '#52ebbf' },
   names = { R: 'coral', B: 'blue', Y: 'gold', G: 'mint' }
 const label = { s: 'Source', r: 'Relay', '+': 'Braider', '-': 'Unbraider', t: 'Receiver' }
@@ -176,6 +119,8 @@ document.addEventListener(
   true,
 )
 
+// Rows of a foundation board: sources, then fixed relays and adaptive machines,
+// then receivers. Each answer entry connects output i (or i.1) to input j (or j.1).
 function foundationNodes(layout) {
   let rows = layout.split(' / ')
   return rows.flatMap((row, l) =>

@@ -69,8 +69,44 @@ function finished(mode, i) {
     ? readSave('braidboard.boards', [])?.includes?.(i)
     : !!saves['braidboard.live.' + i]
 }
+const boardsIn = (mode) => (mode === 'learn' ? learnBoards : [...levels.keys()])
 function totalLive(mode) {
-  return levels.filter((_, i) => finished(mode, i)).length
+  return boardsIn(mode).filter((i) => finished(mode, i)).length
+}
+const liveOf = (mode) => totalLive(mode) + ' of ' + boardsIn(mode).length
+// Gems reward a violet-free build on a board that offers violet hardware.
+function gemsFound() {
+  const v = readSave('braidboard.gems', [])
+  return validateData({ 'braidboard.gems': v }) ? [...new Set(v)] : []
+}
+const gemMark = (i, found = gemsFound()) =>
+  gemPars[i]
+    ? found.includes(i)
+      ? '<span class="gem" role="img" aria-label="Gem found">◆</span>'
+      : '<span class="gem" role="img" aria-label="Gem not found yet">◇</span>'
+    : ''
+const isLocked = (i) => i >= vaultRule.from && gemsFound().length < vaultRule.gems
+function vaultDoor() {
+  const found = gemsFound()
+  show(
+    `<small>THE VAULT · ${found.length} / ${vaultRule.gems} GEMS</small><h2>Not open yet</h2><p>Boards ${num(vaultRule.from)} to ${levels.length} are the hardest in the game. Find ${vaultRule.gems} gems to open them.</p><p>Some boards offer violet hardware you don’t need. Light one without any violet part and you earn its gem.</p>` +
+      Object.keys(gemPars)
+        .map(Number)
+        .filter((i) => i < vaultRule.from)
+        .map(
+          (i) =>
+            `<button class="lessonRow" onclick="play('build',${i})"><small>${num(i)}</small>${levels[i].title}<em>${gemMark(i, found)}</em></button>`,
+        )
+        .join('') +
+      '<button onclick="boards(\'build\')">All boards</button>',
+  )
+}
+// Where Next leads. A board that introduces something opens in Learn the first time.
+function goNext() {
+  const i = n + 1
+  if (i >= levels.length) return boards('build')
+  if (isLocked(i)) return vaultDoor()
+  play(learnBoards.includes(i) && !finished('learn', i) ? 'learn' : 'build', i)
 }
 function home() {
   if (training) return
@@ -90,9 +126,10 @@ function home() {
   const replay = review[day % review.length]
   const toured = tourChapter ? 0 : toursDone().length
   const scores = readScores()
+  const gems = gemsFound().length
   const stars = levels.reduce((sum, _, i) => sum + boardStars(i, scores), 0)
   const campaign =
-    last && (!saves['braidboard.tutorial.1'] || readSave('braidboard.resume')?.active !== true)
+    last && (!saves['braidboard.tutorial.2'] || readSave('braidboard.resume')?.active !== true)
   const start = campaign
     ? `play('${last.mode}',${last.board})`
     : next < 0
@@ -113,8 +150,9 @@ function home() {
  <button class="progressLink" onclick="courseMenu()"><span>Learning path</span><span class="meter"><i style="width:${(100 * earned) / recipes.length}%"></i></span>${earned} / ${recipes.length} skills</button>
   <div class="slots">${['learn', 'build']
     .map((m, i) => {
-      const count = totalLive(m)
-      return `<button onclick="boards('${m}')"><b>${i ? 'Build' : 'Learn'} <i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4H16V15"/></svg></i></b><span>${i ? 'Place your own parts.' : 'Wire the given parts.'}</span><div class="meter"><i style="width:${2.5 * count}%"></i></div><small>${count} / 40 LIVE${i && stars ? ' · ' + stars + ' ★' : ''}</small></button>`
+      const count = totalLive(m),
+        all = boardsIn(m).length
+      return `<button onclick="boards('${m}')"><b>${i ? 'Build' : 'Learn'} <i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4H16V15"/></svg></i></b><span>${i ? 'Place your own parts.' : 'Meet each new part.'}</span><div class="meter"><i style="width:${(100 * count) / all}%"></i></div><small>${count} / ${all} LIVE${i && stars ? ' · ' + stars + ' ★' : ''}${i && gems ? ' · ' + gems + ' ◆' : ''}</small></button>`
     })
     .join('')}</div>
  <button class="today" onclick="openDaily()"><b>${puzzle.title}</b><span>${record.best ? starMarkup(starCount(record.best.parts, puzzle.par)) + ' Solved. New one tomorrow' : puzzle.level + (record.draft ? ' · In progress' : ' · New today')}</span></button>
@@ -124,6 +162,8 @@ function home() {
  </div>`
 }
 function play(mode, i) {
+  if (mode === 'learn' && !learnBoards.includes(i)) mode = 'build'
+  if (mode === 'build' && isLocked(i)) return vaultDoor()
   if (mode === modeName && !isDaily) {
     if (inBuild) loadBoard(i)
     else start(i)
@@ -132,24 +172,33 @@ function play(mode, i) {
 function boards(mode = modeName) {
   const groups = {
     0: 'Foundations',
-    9: 'Workshop',
+    9: 'Cartridges',
     14: 'Flux',
     18: 'Void & Couplers',
     23: 'Interlocks',
     26: 'Violet hardware',
-    32: 'After hours',
-    36: 'Final inspection',
+    32: 'One for another',
+    40: 'Pick your device',
+    47: 'Who needs violet?',
+    55: 'The crowded shelf',
+    63: 'The vault',
   }
-  const scores = readScores()
+  const scores = readScores(),
+    gems = gemsFound(),
+    list = boardsIn(mode)
+  let group
   show(
-    `<small>${totalLive(mode)} / 40 LIVE</small><h2>Boards</h2><div class="tabs">${['learn', 'build'].map((m) => `<button aria-pressed="${m === mode}" onclick="boards('${m}')">${m === 'learn' ? 'Learn' : 'Build'}</button>`).join('')}</div><p>${mode === 'build' ? '● In progress　★ Live　★★★ At par' : '● In progress　✓ Live'}</p>` +
-      levels
-        .map(([title], i) => {
+    `<small>${totalLive(mode)} / ${list.length} LIVE${mode === 'build' && gems.length ? ' · ' + gems.length + ' ◆' : ''}</small><h2>Boards</h2><div class="tabs">${['learn', 'build'].map((m) => `<button aria-pressed="${m === mode}" onclick="boards('${m}')">${m === 'learn' ? 'Learn' : 'Build'}</button>`).join('')}</div><p>${mode === 'build' ? '● In progress　★★★ At par　◇ Gem to find' : 'One board for each new idea. ● In progress　✓ Live'}</p>` +
+      list
+        .map((i) => {
+          const { title, laws } = levels[i],
+            section = groups[Object.keys(groups).findLast((k) => k <= i)],
+            heading = section === group ? '' : '<h3>' + (group = section) + '</h3>'
           const live = finished(mode, i),
             draft = saves['braidboard.' + mode + '.' + i]
           return (
-            (groups[i] ? '<h3>' + groups[i] + '</h3>' : '') +
-            `<button class="lessonRow ${mode === modeName && i === n ? 'current' : ''}" onclick="play('${mode}',${i})"><small>${num(i)}</small>${title}<em>${live ? (mode === 'build' ? starMarkup(boardStars(i, scores)) : '✓') : draft ? '●' : ''}</em></button>`
+            heading +
+            `<button class="lessonRow ${mode === modeName && i === n ? 'current' : ''}" onclick="play('${mode}',${i})"><small>${num(i)}</small><span>${title}${mode === 'build' && laws.length ? `<i class="offer">${laws.length} violet</i>` : ''}</span><em>${isLocked(i) && mode === 'build' ? 'Locked' : gemMark(i, gems) + (live ? (mode === 'build' ? starMarkup(boardStars(i, scores)) : '✓') : draft ? '●' : '')}</em></button>`
           )
         })
         .join(''),
@@ -200,8 +249,16 @@ const better = (a, b) => a.parts < b.parts || (a.parts === b.parts && a.wires < 
 function boardStars(i, scores = readScores()) {
   if (!finished('build', i)) return 0
   const best = scores['build.' + i]
-  return best ? starCount(best.parts, pars[i]) : 1
+  return best ? Math.min(kitDays()[i] ? 2 : 3, starCount(best.parts, pars[i])) : 1
 }
+// Asking for the parts list caps a board at two stars. Each entry is the day it was
+// opened. Solving the board again on a later day lifts the cap.
+function kitDays() {
+  const v = readSave('braidboard.kits', {})
+  return validateData({ 'braidboard.kits': v }) ? v : {}
+}
+const helped = () => inBuild && !isDaily && !!kitDays()[n]
+const starsNow = (parts) => Math.min(helped() ? 2 : 3, starCount(parts, currentPar()))
 const currentPar = () => (isDaily ? spec.par : pars[n])
 const plural = (k, word) => k + ' ' + word + (k === 1 ? '' : 's')
 // Follow the wires back from the Receivers. Anything else is spare.
@@ -224,10 +281,17 @@ function looseParts() {
   const used = liveParts()
   return state.items.filter((m) => !m.fixed && m.name !== 'Test' && !used.has(m.id)).length
 }
+// Only parts that reach a Receiver count.
+function usesViolet() {
+  const used = liveParts()
+  return state.items.some((m) => laws[m.name] && used.has(m.id))
+}
 // Names the gap between this build and par, and the quickest way to close it.
 function verdict({ parts }) {
   const par = currentPar(),
     loose = looseParts()
+  if (helped() && parts <= par)
+    return `${plural(parts, 'part')}. Solve it again tomorrow without the list for three stars.`
   if (parts < par) return `${plural(parts, 'part')}. That beats par!`
   if (parts === par) return `${plural(parts, 'part')}. Right on par.`
   if (loose)
@@ -237,33 +301,54 @@ function verdict({ parts }) {
 // The most this board has been cheered for since it was opened. Solving it again
 // for no more than that gets the short version.
 let cheeredFor = -1
-function boardCheer(now, best) {
-  const stars = inBuild ? starCount(now.parts, currentPar()) : null,
-    level = inBuild ? stars + (now.parts < currentPar()) : 0
-  const again = level <= cheeredFor
+function boardCheer(now, best, gem) {
+  const stars = inBuild ? starsNow(now.parts) : null,
+    level = inBuild ? stars + (!helped() && now.parts < currentPar()) : 0
+  const again = level <= cheeredFor && !gem
   cheeredFor = Math.max(cheeredFor, level)
   if (again) return { title: 'Circuit live', short: true }
   const words = cheerWords[stars || 0],
     live = isDaily ? 0 : totalLive(modeName)
-  const every = live === 40 && !best
+  const every = live === boardsIn(modeName).length && !best
+  if (gem) {
+    const found = gemsFound().length
+    return {
+      stars,
+      title: 'Gem found!',
+      tag: '◆ No violet used',
+      note:
+        found === vaultRule.gems
+          ? 'The vault is open. The hardest boards are waiting.'
+          : `${plural(found, 'gem')} so far. ${found < vaultRule.gems ? vaultRule.gems - found + ' more to open the vault.' : ''}`,
+      confetti: 84,
+    }
+  }
   return {
     stars,
     title: every
-      ? 'All 40 boards live!'
+      ? `All ${boardsIn(modeName).length} boards live!`
       : level === 4
         ? 'You beat par!'
         : words[(isDaily ? today : n) % words.length],
     tag: best && better(now, best) ? 'New best' : isDaily ? spec.title : 'Board ' + num(n) + ' live',
-    note: inBuild ? verdict(now) : live + ' of 40 boards live',
+    note: inBuild ? verdict(now) : live + ' of ' + boardsIn(modeName).length + ' boards live',
     confetti: every || level === 4 ? 84 : [30, 16, 30, 56][stars || 0],
   }
 }
 function boardStatus() {
   if (won) {
+    const kitDay = previousLive === false && inBuild && !isDaily && kitDays()[n]
+    if (kitDay && kitDay < today) {
+      const { [n]: _, ...rest } = kitDays()
+      saves['braidboard.kits'] = JSON.stringify(rest)
+    }
     const id = modeName + '.' + n,
       stats = readScores(),
       now = counts(),
       best = isDaily ? readDaily().best : stats[id]
+    const gem =
+      inBuild && !isDaily && gemPars[n] && !usesViolet() && !gemsFound().includes(n)
+    if (gem) saves['braidboard.gems'] = JSON.stringify([...gemsFound(), n])
     if (!best || better(now, best)) {
       if (isDaily) writeDaily({ best: now, total: readDaily().total + (best ? 0 : 1) })
       else {
@@ -272,17 +357,23 @@ function boardStatus() {
       }
     }
     if (previousLive === false) {
-      celebrate(boardCheer(now, best))
+      celebrate(boardCheer(now, best, gem))
     }
     if (inBuild)
-      msg.innerHTML = `<span class="verdict">${starMarkup(starCount(now.parts, currentPar()))} ${verdict(now)}</span><button onclick="results()">Stats</button>${isDaily ? `<button onclick="shareDaily(this)">${shareLabel}</button>` : `<button onclick="${n === 39 ? 'boards()' : 'play(modeName,n+1)'}">${n === 39 ? 'Boards' : 'Next'} →</button>`}`
+      msg.innerHTML = `<span class="verdict">${starMarkup(starsNow(now.parts))} ${verdict(now)}</span><button onclick="results()">Stats</button>${isDaily ? `<button onclick="shareDaily(this)">${shareLabel}</button>` : `<button onclick="goNext()">${n === levels.length - 1 ? 'Boards' : 'Next'} →</button>`}`
     else
-      msg.innerHTML = `<button onclick="results()">✓ Live · Stats</button><button onclick="${n === 39 ? 'boards()' : 'play(modeName,n+1)'}">${n === 39 ? 'Boards' : 'Next'} →</button>`
+      msg.innerHTML = `<button onclick="results()">✓ Live · Stats</button><button onclick="play('build',n)">Build it</button><button onclick="goNext()">Next →</button>`
   } else {
     panel.classList.remove('powered')
     stopCheer()
   }
   previousLive = won
+}
+function gemNote() {
+  if (!inBuild || isDaily || !gemPars[n]) return ''
+  return gemsFound().includes(n)
+    ? `<p>${gemMark(n)} Gem found. The fewest parts without violet is ${gemPars[n]}.</p>`
+    : `<p>${gemMark(n)} This board can be lit without any violet part. Do that to earn its gem.</p>`
 }
 function results() {
   const now = counts(),
@@ -290,10 +381,10 @@ function results() {
   const best = (daily ? daily.best : readScores()[modeName + '.' + n]) || now
   const summary = (s) => (inBuild ? plural(s.parts, 'part') + ' · ' : '') + plural(s.wires, 'wire')
   show(
-    `<small>${daily ? 'DAILY / ' + spec.level.toUpperCase() : modeName.toUpperCase() + ' / ' + num(n)}</small><h2>Circuit live!</h2>${inBuild ? '<div class="bigStars">' + starMarkup(starCount(best.parts, currentPar())) + '</div>' : ''}<h3>${daily ? spec.title : levels[n][0]}</h3><p>${inBuild ? verdict(now) + '<br>' : ''}${summary(now)}<br>Best circuit · ${summary(best)}${inBuild ? '<br>Par · ' + plural(currentPar(), 'part') : '<br>Hints and guides this visit · ' + hintsUsed}</p>` +
+    `<small>${daily ? 'DAILY / ' + spec.level.toUpperCase() : modeName.toUpperCase() + ' / ' + num(n)}</small><h2>Circuit live!</h2>${inBuild ? '<div class="bigStars">' + starMarkup(daily ? starCount(best.parts, spec.par) : boardStars(n)) + '</div>' : ''}<h3>${daily ? spec.title : levels[n].title}</h3><p>${inBuild ? verdict(now) + '<br>' : ''}${summary(now)}<br>Best circuit · ${summary(best)}${inBuild ? '<br>Par · ' + plural(currentPar(), 'part') : '<br>Hints and guides this visit · ' + hintsUsed}</p>${gemNote()}` +
       (daily
         ? `<p>${plural(daily.total, 'daily circuit')} solved so far. That’s today’s puzzle done. A new one arrives at midnight.</p><button class="go" onclick="shareDaily(this)">${shareLabel}</button><button onclick="home()">Main menu</button>`
-        : `<p>${totalLive(modeName)} of 40 boards live</p><button onclick="boards()">All boards</button>`) +
+        : `<p>${liveOf(modeName)} boards live</p><button onclick="boards()">All boards</button>`) +
       `<button onclick="$('dialog').close()">${inBuild && best.parts > currentPar() ? 'Try for three stars' : 'Review circuit'}</button>`,
   )
 }

@@ -1,21 +1,14 @@
 // Practice uses the same interactions as the campaign, with independent progress.
 const chapters = [
   [1, 'Light your first Receiver', 'Getting started'],
-  [3, 'Reuse an output'],
   [4, 'Reverse a braid'],
-  [7, 'Read nested cables'],
   [10, 'Run a cartridge', 'Machines and test feeds'],
   [12, 'Seal a Test Feed'],
-  [14, 'Nest two Forges'],
   [15, 'Load the left channel', 'Routing a choice'],
-  [16, 'Load the right channel'],
   [17, 'Wire both routes'],
-  [18, 'Reverse the channels'],
   [19, 'Make and use Void', 'Special signals'],
-  [20, 'Make a Nullifier'],
-  [22, 'Reverse a Coupler'],
-  [24, 'Share a feed across routes'],
-  [26, 'Combine two directions'],
+  [22, 'Build a Coupler'],
+  [23, 'Release a Coupler'],
   [27, 'Oracle', 'Violet hardware'],
   [28, 'Rebound'],
   [29, 'Thaw'],
@@ -61,8 +54,14 @@ let courseFrame,
   completed = new Set(),
   notified = false
 try {
+  const old = readSave('braidboard.tutorial.1')
+  if (Array.isArray(old)) {
+    if (!saves['braidboard.tutorial.2'])
+      saves['braidboard.tutorial.2'] = JSON.stringify(old.map(newLesson).filter((i) => i >= 0))
+    saves.removeItem('braidboard.tutorial.1')
+  }
   completed = new Set(
-    JSON.parse(saves.getItem('braidboard.tutorial.1') || '[]').filter(
+    JSON.parse(saves.getItem('braidboard.tutorial.2') || '[]').filter(
       (i) => Number.isInteger(i) && chapters[i],
     ),
   )
@@ -81,7 +80,7 @@ function courseMenu() {
   show(`<div class="course"><small>WORKSHOP · ${skillCount()} / ${recipes.length} SKILLS</small><h2>Learning path</h2>
  <p>Follow the ring, watch a demo, then try a fresh circuit on your own. You can switch guidance on or off anytime.</p>
  <button class="go" onclick="${next < 0 ? "play('learn',0)" : 'practice(' + next + ')'}">${next < 0 ? 'Start Learn' : (next === pathStart ? 'Start' : 'Continue') + ' · ' + chapters[next].title} →</button>
- <button onclick="advancedMenu()">Original tutorials · 26 walkthroughs →</button>
+ <button onclick="advancedMenu()">Original tutorials · ${pathStart} walkthroughs →</button>
  ${recipes
    .map(([g, title], j) => {
      const i = pathStart + 2 * j
@@ -147,7 +146,7 @@ window.addEventListener('message', (e) => {
   if (action === 'complete') {
     completed.add(courseIndex)
     try {
-      saves.setItem('braidboard.tutorial.1', JSON.stringify([...completed]))
+      saves.setItem('braidboard.tutorial.2', JSON.stringify([...completed]))
     } catch {}
   } else if (action === 'exit' || action === 'menu') {
     leavePractice()

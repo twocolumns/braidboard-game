@@ -3,7 +3,7 @@ const prefix = 'braidboard:' + self.registration.scope + ':'
 const formerPrefix = 'wired:' + self.registration.scope + ':'
 // Files are served cache-first. Change this on EVERY published edit, or returning
 // players keep the old files and never receive the fix.
-const current = prefix + '1.7.2'
+const current = prefix + '1.8.0'
 const files =
   'index.html build.html guide.html privacy.html styles/style.css styles/release.css styles/inspect.css js/inspect.js js/lab.js js/boards.js js/display.js js/tutorial/tutor.js js/shared.js js/workbench.js js/guide.js js/engine.js js/saves.js js/par.js js/daily.js js/tutorial/annotations.js js/tutorial/playback.js styles/tutorial.css js/tutorial/course.js js/cheer.js js/release.js js/game.js js/composer.js js/build.js assets/audio/click.wav assets/audio/error.wav assets/audio/win.wav manifest.webmanifest assets/images/icon.svg assets/images/icon192.png assets/images/icon512.png assets/images/loom.svg assets/images/ends.svg js/tutorial/coach.js js/tutorial/path.js js/tutorial/tour-steps.js js/tutorial/tour.js'.split(
     ' ',

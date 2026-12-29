@@ -1,76 +1,5 @@
 // Independent lesson text. Device illustrations are rendered from the live board.
 const lessons = {
-  6: [
-    [
-      'Braider',
-      'Repeat a core',
-      'Two blue cores can come from a single live port. Connect the blue Relay output twice, once to each Braider input.',
-    ],
-  ],
-  9: [
-    [
-      'Receiver',
-      'Share the mint',
-      'One Receiver needs gold beside mint. The other needs two mint cores. Connect the same mint Relay output to three different inputs.',
-    ],
-  ],
-  13: [
-    [
-      'Test',
-      'Borrow a braid',
-      'Test A supplies a whole cable. Split it, swap the cores, then seal the result. The resulting cartridge accepts the original cable.',
-    ],
-  ],
-  25: [
-    [
-      'Switchboard',
-      'Make either route end in Void',
-      'A Nullifier is a cartridge. Give the Switchboard a Nullifier for each option. Both routes now end in Void, so sealing this test creates a block on the entire Flux.',
-    ],
-  ],
-  34: [
-    [
-      'Forklift',
-      'Make a route that changes nothing',
-      'Connect Test A directly to Forge A. That creates a blue-to-blue cartridge. Run Forklift and reverse its two options using separately sealed routes.',
-    ],
-  ],
-  35: [
-    [
-      'Rebound',
-      'Treat a whole case as one signal',
-      'The cartridge Rebound needs takes a block on the entire dashed case. Use the inner mint test to build the right option. Then close the outer test.',
-    ],
-  ],
-  36: [
-    [
-      'Coupler',
-      'One direction is ready',
-      'Thaw already runs from a double block back to gold. Forge the forward direction using the two tests, then pair the cartridges.',
-    ],
-  ],
-  37: [
-    [
-      'Breaker',
-      'When two blocks collide',
-      'The first core blocks gold. The second blocks the first core. Use the second as a cartridge and the first as its feed, then seal the resulting Void.',
-    ],
-  ],
-  38: [
-    [
-      'Encore',
-      'Give Encore a whole choice',
-      'Borrow a block on the complete Flux. Use the coral test to manufacture a coral Nullifier, load it on the right and seal the route that Encore requires.',
-    ],
-  ],
-  39: [
-    [
-      'Oracle',
-      'Route both outcomes',
-      'The blue channel can pass straight through its own Forge. For the other channel, the borrowed double block accepts the blue Nullifier. A Reactor recovers blue.',
-    ],
-  ],
-
   1: [
     [
       'Source',
@@ -98,20 +27,6 @@ const lessons = {
       'Tap a filled output, then a marked input, or drag between them. Tap a connected input to unplug it. Undo restores the previous circuit. Tap a device case to magnify its signals.',
     ],
   ],
-  2: [
-    [
-      'Relay',
-      'Choose a route',
-      'Only one of the two first Relays makes the gold signal the last Relay needs. Unused parts are fine. Work backward from the Receiver.',
-    ],
-  ],
-  3: [
-    [
-      'Source',
-      'One port, many wires',
-      'A wire never uses up a signal. Return to the same blue output and draw a second wire from it. Crossings do not join wires.',
-    ],
-  ],
   4: [
     [
       'Unbraider',
@@ -122,27 +37,6 @@ const lessons = {
       'Braider',
       'Swap the cores',
       'The Receiver wants blue before coral. Run the second output to the first input and the first output to the second input.',
-    ],
-  ],
-  5: [
-    [
-      'Receiver',
-      'Light every Receiver',
-      'Each Receiver checks its own signal. The board will stay open until all Receivers are live.',
-    ],
-  ],
-  7: [
-    [
-      'Braider',
-      'A cable inside a cable',
-      'A small case inside a larger one counts as one core. Build blue and mint together first. Put that entire braid on the right of coral. Tap the Receiver to inspect its layers.',
-    ],
-  ],
-  8: [
-    [
-      'Unbraider',
-      'Open only what you need',
-      'The gold and mint pair is already in the right order, so wire it straight to the last Braider. Only the other pair needs its cores swapped. Each Unbraider opens exactly one outer case. If a core itself contains a braid, it stays together until you split it again.',
     ],
   ],
   10: [
@@ -162,13 +56,6 @@ const lessons = {
       'The image beside a socket shows what fits. A plus accepts a wire. A filled socket sends one. On long boards, tap the output, scroll, then tap the input. Fit shows the whole board.',
     ],
   ],
-  11: [
-    [
-      'Unbraider',
-      'Keep the cartridge intact',
-      'One core holds a whole Relay. Split the outer braid, then plug that cartridge into the Driver. Workshop devices show their required signals in advance.',
-    ],
-  ],
   12: [
     [
       'Test',
@@ -186,25 +73,11 @@ const lessons = {
       'The goal has a blue case. Send the whole cartridge to the Receiver. You do not have to run it.',
     ],
   ],
-  14: [
-    [
-      'Forge',
-      'Seal one letter at a time',
-      'Two tests can power one result. Forge B closes only B, leaving A open. Feed that cartridge into Forge A to build a machine that makes another machine.',
-    ],
-  ],
   15: [
     [
       'Flux L',
       'One of two channels',
       'A dashed amber case with a slash is Flux. It carries one of the two pictured signals. Unlike a braid, it cannot be split. Flux L loads the left option. The other option needs no wire.',
-    ],
-  ],
-  16: [
-    [
-      'Flux R',
-      'Load the other side',
-      'Flux R takes the right option. Both loaders here use blue. Look at the position of blue inside each dashed case, then braid the two cases in goal order.',
     ],
   ],
   17: [
@@ -219,13 +92,6 @@ const lessons = {
       'The Switchboard delivers mint whichever channel arrives. You never have to guess or select the incoming color.',
     ],
   ],
-  18: [
-    [
-      'Forge',
-      'Build both routes',
-      'Use each temporary feed to load the opposite position inside a new Flux. Seal each route separately. The two cartridges now send different signals to the same kind of case.',
-    ],
-  ],
   19: [
     [
       'Nullifier',
@@ -236,20 +102,6 @@ const lessons = {
       'Reactor',
       'Power from Void',
       'The pink ring is a signal called Void. A Reactor takes only Void. If you supply it, it produces the entire cable pictured at its output.',
-    ],
-  ],
-  20: [
-    [
-      'Forge',
-      'Make a Nullifier',
-      'If a test route ends at the pink ring, sealing it makes a Nullifier for the test signal. This Receiver wants the sealed cartridge, not the ring alone.',
-    ],
-  ],
-  21: [
-    [
-      'Test',
-      'Read from the inside out',
-      'This Test lends a Nullifier. Use it on coral and seal the resulting Void. Your new cartridge takes a Nullifier as its input. Tap the Receiver and open the input layer to see the difference.',
     ],
   ],
   22: [
@@ -269,20 +121,6 @@ const lessons = {
       'Release',
       'Reverse a whole route',
       'One end of this Coupler is a braid. Release both cartridges and exchange their positions in the new Coupler. The braid stays sealed.',
-    ],
-  ],
-  24: [
-    [
-      'Switchboard',
-      'Share a permanent feed',
-      'Gold is a real Source, so either test can use it. Each branch braids gold with its temporary feed before loading the new Flux.',
-    ],
-  ],
-  26: [
-    [
-      'Coupler',
-      'Build a safety interlock',
-      'One direction turns a block on Flux into two separate blocks. The reverse uses two blocks as the Switchboard routes. Seal both directions before coupling them.',
     ],
   ],
   27: [
@@ -342,20 +180,6 @@ const lessons = {
       'Encore takes a machine that turns a coral Nullifier into coral. Make this machine by borrowing the Nullifier, producing Void and running the Reactor. Seal the route before using Encore.',
     ],
   ],
-  33: [
-    [
-      'Thaw',
-      'Recover an entire choice',
-      'The innermost signal can itself be Flux. Use Test B to make the right option, then seal the outer block with Forge A. Thaw recovers the full dashed case.',
-    ],
-  ],
-  40: [
-    [
-      'Coupler',
-      'Close the loop',
-      'Forklift already accepts the Relay and returns the Flux, so wire it straight into the first Coupler socket. For the reverse, route the Flux with the test feed available to both branches. Check the open letters before joining the two directions.',
-    ],
-  ],
 }
 const stage = document.querySelector('#stage')
 let coached = false,
@@ -364,7 +188,7 @@ function machineName(m) {
   return m.name || label[m.kind]
 }
 function slides() {
-  return lessons[n + 1] || [[machineName(nodes.at(-1)), 'Plan this board', levels[n][1]]]
+  return lessons[n + 1] || [[machineName(nodes.at(-1)), 'Plan this board', levels[n].tip]]
 }
 function illustration(i) {
   const g = panel.querySelector('[data-part="' + i + '"]')
@@ -569,7 +393,7 @@ function lens(i, j, path) {
   )
 }
 function manual() {
-  show(`<small>FIELD GUIDE · ${num(n)}</small><h2>${levels[n][0]}</h2><button class="go" onclick="lesson()">Replay walkthrough →</button><button onclick="coach()">Guide the wiring</button><p>${levels[n][1]}</p>
+  show(`<small>FIELD GUIDE · ${num(n)}</small><h2>${levels[n].title}</h2><button class="go" onclick="lesson()">Replay walkthrough →</button><button onclick="coach()">Guide the wiring</button><p>${levels[n].tip}</p>
  <h3>READ THE BOARD</h3><p>Every Receiver must light up. Start at a filled output and tap a matching input. Read sockets top to bottom on wide boards or left to right on tall ones. A glowing ring marks a possible connection. Only the thick mint ring marks a guided step.</p>
  <p>Tap an attached input to unplug. Undo repairs lost wires. Reset clears this attempt. Reuse outputs freely. A crossing does not join wires.</p>
  <p>Use + and − to zoom. Drag the grid to pan. Fit shows the entire board. Drag any case or wire wherever you like, even over another one. Tidy puts them back. Tap a device, then a signal to open its layers. Guide can be ended at any time.</p>

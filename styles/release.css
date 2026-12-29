@@ -317,6 +317,12 @@ body.contrast {
   }
   #tray button {
     height: 36px;
+    flex-direction: row;
+    gap: 7px;
+  }
+  #tray .partIcon {
+    width: 17px;
+    height: 17px;
   }
   @media (max-width: 740px) {
     .bench nav button {
@@ -703,5 +709,100 @@ article .shareText {
   from {
     opacity: 0;
     transform: translateY(16px) scale(0.94);
+  }
+}
+
+/* Gems, offers and the parts list */
+.gem {
+  color: #cf9fff;
+  font-size: 17px;
+  line-height: 1;
+  margin: 0 7px;
+}
+.offer {
+  color: #cf9fff;
+  font-style: normal;
+  font-size: 12px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+[hidden] {
+  display: none !important;
+}
+.kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kit span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #38475c;
+  border-radius: 11px;
+  background: #1d2838;
+  font-size: 14px;
+}
+.kit .violet .partIcon {
+  color: #cf9fff;
+}
+/* The shape card above a tray part */
+#peek {
+  position: fixed;
+  z-index: 5;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 12px 15px;
+  border: 1px solid #4b6a80;
+  border-radius: 15px;
+  background: #121b27;
+  color: #dfe8f3;
+  box-shadow: 0 14px 34px #0009;
+  font-size: 13px;
+  pointer-events: none;
+}
+#peek p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #b4c4d6;
+}
+#peek .flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 7px;
+}
+#peek .flow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#peek small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #8fa6bd;
+}
+#peek svg {
+  width: 92px;
+  height: 55px;
+}
+#tray button {
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (max-width: 460px) {
+  .bench #count {
+    letter-spacing: 0.04em;
+  }
+  .bench #count .gem {
+    margin: 0 2px;
+  }
+}
+@media (max-width: 350px) {
+  .bench nav button {
+    padding: 0 3px;
   }
 }

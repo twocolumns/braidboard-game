@@ -9,7 +9,7 @@ const handbookSections = [
       ],
       [
         'Learn, Build and Tutorial',
-        'Learn gives you the machines and lets you practice the wiring. Use Guide for the current walkthrough or Hint for a single connection. Build starts with the supplies and Receivers. You choose every intermediate part. Switching modes opens the same board.',
+        'Learn has one board for each new idea. The machines are in place and you practice the wiring. Use Guide for the walkthrough or Hint for a single connection. Build has every board. It starts with the supplies and Receivers, and you choose every part in between.',
         'Quick start on the main menu is a hands-on tour of every screen and button. The Learning path teaches the puzzles themselves. Each skill pairs a guided build with a new set of colors to try yourself. Watch demo shows a working route and then returns your own wires. Guide me turns the ring back on. Lessons lets you jump anywhere, including the original walkthroughs. Exit restores your game.',
       ],
       [
@@ -20,7 +20,7 @@ const handbookSections = [
       [
         'Continue, records and backups',
         'Open the main menu with the three lines in the header. Continue returns to your last board. Learn and Build each have their own drafts and completion marks. The tutorial saves finished lessons separately.',
-        'Build boards show a par, the fewest parts found so far. Any working circuit earns one star. Come close to par for two, or match it for three. A daily puzzle on the home screen works the same way. Missing a day costs nothing.',
+        'Build boards show a par, the fewest parts found so far. Any working circuit earns one star. Come close to par for two, or match it for three. If you are stuck, tap Hint for a thought to start from. It can also list the parts of one good build, but then your stars stop at two until you solve that board again on another day. A daily puzzle on the home screen works the same way. Missing a day costs nothing.',
         'Tap Stats after a win. In Build, your best circuit uses the fewest placed parts, then the fewest wires. A Forge and its Test count as one part. Learn tracks the fewest wires, including starter wires. Remove spare parts to improve a record.',
         'Settings lets you change sound, motion and contrast. Download a backup there before changing devices. Restore replaces the current saves after you confirm. If storage is blocked, changing pages can clear progress.',
       ],
@@ -175,8 +175,16 @@ const handbookSections = [
     [
       [
         'How violet parts work',
-        'Each violet board allows one special kind of device. In Build it appears at the start of the tray. Choose its signal settings. A setting can be a whole case. The Oracle sends Flux directly. The other violet devices supply cartridges that you can run in a Driver.',
+        'Violet boards offer between one and six special devices. In Build they appear at the start of the tray. Choose the signal settings when you add one. A setting can be a whole case. The Oracle sends Flux directly. The other violet devices supply cartridges that you can run in a Driver.',
         'The pictures in this section use coral and blue as examples. Match the actual board’s colors and inner cases.',
+      ],
+      [
+        'Which violet device should I use?',
+        'Any violet device can do the work of any other, but often with many more parts. Look at the goal and at what you already have. Then pick the device whose shape is closest. Point at a part in the tray, or touch and hold it, to see its shape.',
+      ],
+      [
+        'What are gems?',
+        'Some boards offer violet hardware that you don’t need. They show ◇. Light one with no violet part in the circuit and you find its gem. That can take more parts than par, so stars and gems may need two different builds. Five gems open the vault, which holds the hardest boards.',
       ],
       [
         'Oracle · Board 27',
@@ -227,7 +235,7 @@ const handbookSections = [
       ],
       [
         'I cannot see the next part',
-        'Use Fit first. Zoom in once you find the area. Swipe the Build tray sideways for more devices. In Learn use Hint or replay Guide. In the tutorial, Lessons lets you choose another practice circuit.',
+        'Use Fit first. Zoom in once you find the area. Swipe the Build tray sideways for more devices. Hint works in both modes. In Learn you can also replay Guide. In the tutorial, Lessons lets you choose another practice circuit.',
       ],
     ],
   ],

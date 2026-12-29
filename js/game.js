@@ -19,15 +19,19 @@ let future = [],
 function snap() {
   return JSON.stringify({ edges, arrangement })
 }
+// The arrows walk through the Learn boards and wrap around at the ends.
+const stepBoard = (k) =>
+  start(learnBoards.at((learnBoards.indexOf(n) + k) % learnBoards.length))
 function start(i) {
   future = []
   if ($('dialog').open) $('dialog').close()
   coached = false
   focusKey = ''
-  n = (i + levels.length) % levels.length
+  // Boards without a Learn version lead to the closest one that has it.
+  n = learnBoards.findLast((b) => b <= i) ?? learnBoards[0]
   enterBoard()
-  let [title, tip, layout, answer, k = 0] = levels[n]
-  currentLab = catalog[n - 9] || null
+  const { title, layout, answer, given } = levels[n]
+  currentLab = levels[n].list ? levels[n] : null
   if (currentLab) {
     nodes = currentLab.list
     solution = currentLab.links
@@ -35,7 +39,7 @@ function start(i) {
   } else {
     nodes = foundationNodes(layout)
     solution = answer.split(' ').map((x) => x.split('>'))
-    seed = Object.fromEntries(solution.slice(0, k).map(([a, b]) => [b, a]))
+    seed = Object.fromEntries(solution.slice(0, given).map(([a, b]) => [b, a]))
   }
   edges = { ...seed }
   let resumed = false
@@ -65,12 +69,8 @@ function start(i) {
   }
   historyStack = []
   drag = selected = null
-  $('#count').style.color = currentLab?.law ? '#cdabff' : ''
-  $('#count').textContent =
-    (currentLab?.law ? 'VIOLET ' : currentLab ? 'WORKSHOP ' : 'BOARD ') +
-    num(n) +
-    ' / ' +
-    levels.length.toString().padStart(2, '0')
+  $('#count').style.color = levels[n].laws.length ? '#cdabff' : ''
+  $('#count').textContent = 'LEARN · BOARD ' + num(n)
   $('h1').textContent = title
   if (!training) $('#build').href = 'build.html#' + n
   ratio = 0
@@ -235,7 +235,7 @@ function renderBoard() {
   } else
     msg.textContent = selected
       ? 'Tap a ringed input to connect. Tap the output again to cancel.'
-      : levels[n][1]
+      : levels[n].tip
 }
 function activate(key) {
   let p = ports[key]

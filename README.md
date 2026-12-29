@@ -1,6 +1,6 @@
 # Braidboard
 
-Circuit puzzles for the browser: 40 campaign boards, a learning path of
+Circuit puzzles for the browser: 70 campaign boards, a learning path of
 76 practice circuits and a new puzzle every day. No installation, no accounts, works offline.
 
 ## Play

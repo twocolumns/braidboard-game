@@ -29,25 +29,44 @@ const iconPaths = {
   Source: 'M13 2L5 14h6l-1 8 8-12h-6z',
   Receiver: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
   Relay: 'M3 12h17M14 6l6 6-6 6',
-  Braider: 'M3 5c9 0 8 7 18 7M3 19c9 0 8-7 18-7',
-  Unbraider: 'M21 5c-9 0-8 7-18 7M21 19c-9 0-8-7-18-7',
+  Braider: 'M8 6h8a6 6 0 0 1 0 12H8a6 6 0 0 1 0-12zM8.5 12h.1M15.5 12h.1',
+  Unbraider: 'M9 6H7.5a6 6 0 0 0 0 12H9M15 6h1.5a6 6 0 0 1 0 12H15M7 12h.1M17 12h.1',
   Driver: 'M4 4h16v16H4zM10 8.5l5 3.5-5 3.5z',
   Nullifier: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M6 18L18 6',
   Test: 'M9 3h6M10 3v6l-5 9q-1 3 2 3h10q3 0 2-3l-5-9V3M8 15h8',
   Forge: 'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3',
-  'Flux L': 'M3 5h18v14H3zM14 5l-4 14M6.5 12h.1',
-  'Flux R': 'M3 5h18v14H3zM14 5l-4 14M17.5 12h.1',
+  'Flux L': 'M8.5 4H21v16H8.5zM17.5 4l-4.5 16M1.5 12h9.5M8 9l3 3-3 3',
+  'Flux R': 'M3 4h12.5v16H3zM11 4L6.5 20M22.5 12H13M16 9l-3 3 3 3',
   Switchboard: 'M3 6h5l8 6h5M3 18h5l8-6',
   Reactor: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3',
   Coupler: 'M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4',
   Release: 'M3 8h17l-4-4M21 16H4l4 4',
-  violet: 'M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4-2.4 7.1-2.4-7.1-7.1-2.4 7.1-2.4z',
+  Oracle: 'M2 12q10-14 20 0q-10 14-20 0zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5',
+  Rebound: 'M3 4l7 15 9-13M12.5 5.5L19 6l1 6.5',
+  Thaw: 'M12 2v20M3.4 7l17.2 10M20.6 7L3.4 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3',
+  Breaker: 'M2 17h4M18 17h4M7.5 16L17 6M6 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15 17a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+  Forklift: 'M6 2v19h15M10 8h9v9h-9zM2.5 12H6',
+  Encore: 'M19.5 14.5a8 8 0 1 1-.6-6.5M20 3v5.5h-5.5',
 }
 const plainMark = (d) =>
   `<svg class="partIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="${d}"/></svg>`
 const plusMark = plainMark('M5 12h14M12 5v14'),
   minusMark = plainMark('M5 12h14')
-const iconPath = (name) => iconPaths[name] || iconPaths.violet
+const iconPath = (name) => iconPaths[name]
+// What each part takes and makes. The colors stand for any signals.
+const partShapes = {
+  Braider: [['R', 'B'], ['&RB']],
+  Unbraider: [['&RB'], ['R', 'B']],
+  Driver: [['>RB', 'R'], ['B']],
+  Forge: [['B'], ['>RB']],
+  'Flux L': [['R'], ['|RB']],
+  'Flux R': [['B'], ['|RB']],
+  Switchboard: [['|RB', '>RG', '>BG'], ['G']],
+  Reactor: [['V'], ['G']],
+  Coupler: [['>RB', '>BR'], ['=RB']],
+  Release: [['=RB'], ['>RB', '>BR']],
+}
+const partShape = (name) => partShapes[name] || [[], [laws[name].signature('R', 'B')]]
 function partIcon(name) {
   return `<svg class="partIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPath(name)}"/></svg>`
 }

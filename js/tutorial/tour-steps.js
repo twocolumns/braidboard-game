@@ -72,8 +72,8 @@ const tourChapters = [
     page: 'index.html',
     hash: '#home',
     saves: {
-      'braidboard.resume': { mode: 'learn', board: 4 },
-      'braidboard.boards': [0, 1, 2, 3],
+      'braidboard.resume': { mode: 'build', board: 4 },
+      'braidboard.boards': [0, 3],
       'braidboard.live.0': 1,
       'braidboard.live.1': 1,
       'braidboard.build.2': 1,
@@ -81,7 +81,7 @@ const tourChapters = [
         'build.0': { parts: 3, wires: 6 },
         'build.1': { parts: 3, wires: 4 },
       },
-      'braidboard.tutorial.1': [26, 27, 28],
+      'braidboard.tutorial.2': [19, 20, 21],
     },
     steps: [
       tell(
@@ -116,13 +116,13 @@ const tourChapters = [
       closeIt(),
       press(
         'Learn',
-        'Learn gives you the parts. You add the wires. Tap to see its boards.',
+        'Learn introduces each new idea on a board of its own. The parts are placed and you add the wires. Tap to see its boards.',
         pick('.slots button'),
         { done: () => $('dialog').open },
       ),
       tell(
-        'Forty boards',
-        'Tap any row to play it. Nothing is locked. A check means the board is live and a dot means you have started it.',
+        'One per idea',
+        'Tap any row to play it. A check means the board is live and a dot means you have started it.',
         pick('.lessonRow'),
       ),
       press('Switch lists', 'These two tabs swap between the Learn and Build lists. Tap Build.', labelled('Build', '.tabs'), {
@@ -133,10 +133,20 @@ const tourChapters = [
         'Build boards earn up to three stars. Fewer parts earn more stars.',
         pick('.lessonRow'),
       ),
+      tell(
+        'Violet hardware',
+        'Later boards offer special violet parts. The label says how many: sometimes one, sometimes all six, often none.',
+        () => [...document.querySelectorAll('.offer')][0],
+      ),
+      tell(
+        'Gems',
+        'This sign marks a board that can be solved without its violet parts. Do that to find its gem. Five gems open the vault at the end of the list.',
+        () => document.querySelector('.lessonRow .gem'),
+      ),
       closeIt(),
       tell(
         'Build',
-        'In Build you choose and place the parts yourself. It has the same forty puzzles.',
+        'Build has all seventy boards. You choose and place the parts yourself, and they get harder as you go.',
         pick('.slots button:nth-child(2)'),
       ),
       tell(
@@ -304,8 +314,8 @@ const tourChapters = [
       press('End guide', 'The same button turns the ring off again.', pick('#teach'), {
         done: () => !coached,
       }),
-      press('Next board', 'The arrows step through the boards.', pick('section > button:last-of-type'), {
-        done: () => n === 1,
+      press('Next board', 'The arrows step through the Learn boards.', pick('section > button:last-of-type'), {
+        done: () => n === learnBoards[1],
       }),
       press('Previous board', 'And back.', pick('section > button:first-of-type'), {
         before: () => $('dialog').close(),
@@ -354,7 +364,16 @@ const tourChapters = [
         'Every part you can use, as many times as you like. Swipe sideways to see the rest.',
         pick('#tray'),
       ),
+      tell(
+        'What does it do?',
+        inApp
+          ? 'Touch and hold a part to see what it takes and what it makes.'
+          : 'Point at a part, or touch and hold it, to see what it takes and what it makes.',
+        pick('[data-tool=Driver]'),
+        { before: () => peek(document.querySelector('[data-tool=Driver]')) },
+      ),
       press('Add a part', 'Tap Unbraider to drop one on the bench.', pick('[data-tool=Unbraider]'), {
+        before: () => peek(),
         done: () => !!buildPart('Unbraider'),
         show: () => choose('Unbraider', midpoint()),
       }),
@@ -428,7 +447,16 @@ const tourChapters = [
         pick('nav [aria-label="Zoom out"]'),
         { also: ['#scale', 'nav [aria-label="Zoom in"]', 'nav button:nth-of-type(3)'] },
       ),
-      tell('Back to Learn', 'This opens the same puzzle in Learn, with the parts already placed.', pick('#build')),
+      press('Hint', 'Stuck? Hint gives you a thought to start from.', pick('#nudge'), {
+        done: () => $('dialog').open,
+      }),
+      tell(
+        'Show me the parts',
+        'If you need more, this lists the parts of one good build. Your stars stop at two until you solve the board again on another day.',
+        labelled('Show me the parts', 'article'),
+      ),
+      closeIt(),
+      tell('Back to Learn', 'Boards that introduce an idea have a Learn version, with the parts already placed. This button takes you there.', pick('#build')),
     ],
   },
   {
@@ -498,8 +526,8 @@ const tourChapters = [
     id: 'inspect',
     title: 'The inspector',
     page: 'index.html',
-    hash: '#7',
-    saves: { 'braidboard.boards': [0, 1, 2, 3, 4, 5, 6, 7] },
+    hash: '#3',
+    saves: { 'braidboard.boards': [0, 3] },
     steps: [
       press('Look closer', 'The magnifier opens the inspector for the whole board.', pick('#inspectAll'), {
         done: () => $('#optic')?.open,
@@ -593,7 +621,7 @@ const tourChapters = [
     id: 'lessons',
     title: 'Lessons and demos',
     page: 'build.html',
-    query: 'practice=26&',
+    query: 'practice=19&',
     steps: [
       tell('Inside a lesson', 'This line explains the current move and why it helps.', pick('#why')),
       press('Plan', 'Plan shows the idea behind the whole circuit.', pick('#why summary')),

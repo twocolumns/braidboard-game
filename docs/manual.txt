@@ -1,5 +1,5 @@
-BRAIDBOARD   /   Edition 1.7.2
-40 campaign boards, 76 practice circuits and a daily puzzle • offline • no installation
+BRAIDBOARD   /   Edition 1.8.0
+70 campaign boards, 76 practice circuits and a daily puzzle • offline • no installation
 
 Inspect hardware with the magnifying glass beside the board number.
 Tap Enlarge on a lesson or case, Inspect during a demo or edit, or any
@@ -9,7 +9,8 @@ the view. The back arrow returns one layer and Done resumes play.
 
 Unzip the folder and open index.html in a modern browser. Keep the
 folders and files together. Choose Light your first circuit for the guided tour.
-Use Boards to revisit the original nine or jump to any challenge.
+Use Boards to jump to any board. Only the vault, boards 64 to 70, is locked.
+Learn has 15 boards, one for each new idea. Build has all 70.
 Learn and Build keep separate drafts and completion marks in this
 browser when local storage is available. Local file storage may depend
 on the browser and the exact folder. Undo history lasts for the current board visit.
@@ -34,6 +35,18 @@ circuit earns one star. Come close to par for two. Match it for three.
 A Forge and its Test count as one part. Unwired parts count too, so
 remove spares. Par is a best known answer, so you may beat it.
 Your stars land on the screen when the signal arrives. Tap to skip.
+
+HINTS IN BUILD
+Hint gives you a thought to start from. Show me the parts lists the
+parts of one build at par, without the wiring. After that the board
+stops at two stars until you solve it again on another day.
+
+VIOLET HARDWARE AND GEMS
+Violet boards offer between one and six violet devices. Any of them can
+do the work of any other, but the wrong choice can cost many parts.
+Boards marked with an open gem can be lit without any violet part in the
+circuit. Do that to find the gem. It may take more parts than par, so
+stars and gems can need different builds. Five gems open the vault.
 
 DAILY PUZZLE
 Home offers one new Build puzzle a day, the same for everyone. It
@@ -68,7 +81,7 @@ Tap Stop or wait for the demo to finish to get your work back. Watching
 alone does not light a skill. Try it yourself starts with guidance
 off. Choose Guide me whenever you need the next step.
 
-Select Learning path for any lesson, or Walkthroughs for the 26
+Select Learning path for any lesson, or Walkthroughs for the 19
 original campaign tutorials. You can always jump into Learn with
 the parts laid out, or Build with the whole tray. Progress is local.
 Tutorial circuits start fresh when reopened. Finished lessons are
@@ -150,15 +163,21 @@ pan, then tap the input. The guided camera follows the active socket.
 For small nested symbols tap the device, then a signal, then any
 subcomponent. Back moves up one layer. The book contains a symbol key.
 
+Learn has boards 1, 4, 10, 12, 15, 17, 19, 22, 23 and 27 to 32.
+
 01–09  Foundations. Adaptive braids, projections, fixed Relays, reuse.
-10–14  Workshop. A Driver runs a cartridge. A temporary Test Feed has
+10–14  Cartridges. A Driver runs a cartridge. A temporary Test Feed has
        a letter. A Forge with the same letter seals the result into a
        cartridge. Open test letters cannot reach a Receiver.
 15–18  Flux. Load one channel or build cartridges for both alternatives.
 19–23  Void, Reactors and two-way Couplers.
 24–26  Nested cases, shared feeds and two-way interlocks.
-27–32  Each board introduces one violet component.
+27–32  Each board introduces one violet device.
 33–40  Rebuild one device using another. Finish with Closed loop.
+41–47  Two or three violet devices, or none. Choose the right one.
+48–55  Violet is offered but not needed. Find the gems.
+56–63  Crowded shelves of up to six devices, and longer circuits.
+64–70  The vault. The longest circuits, mostly without violet.
 
 Workshop devices have preconfigured signatures. Read their inputs
 top to bottom on wide screens and left to right in portrait. A dashed

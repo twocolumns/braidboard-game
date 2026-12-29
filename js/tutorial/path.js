@@ -1,4 +1,4 @@
-// Stable pairs after the 26 original practice IDs. Each recipe runs on the real
+// Stable pairs after the 19 walkthrough IDs. Each recipe runs on the real
 // workbench. a,b,c are supplies, z is the Receiver and xT is Forge x's Test.
 const tracks = [
   'First sparks',
@@ -316,7 +316,7 @@ const recipes = [
     'The feed turns a coral Nullifier into coral. Encore recognizes that loop and delivers the core.',
   ],
 ]
-const pathStart = 26
+const pathStart = 19
 const pathEnd = pathStart + recipes.length * 2
 function lessonPlan(i) {
   const solo = (i - pathStart) % 2 === 1
@@ -342,7 +342,7 @@ function lessonPlan(i) {
     // Solo boards recolor mint to gold, including in a title.
     title: solo ? title.replace('mint', 'gold') : title,
     starter: title === 'Packed channel' ? recolor('&BR') : null,
-    law: tools.find((k) => laws[k]),
+    laws: tools.filter((k) => laws[k]),
     supply: feeds ? feeds.split(' ').map(recolor) : [],
     goals: [recolor(goal)],
   }

@@ -60,19 +60,7 @@
     }
   }
   function example(name) {
-    const shapes = {
-      Braider: [['R', 'B'], ['&RB']],
-      Unbraider: [['&RB'], ['R', 'B']],
-      Driver: [['>RB', 'R'], ['B']],
-      Forge: [['B'], ['>RB']],
-      'Flux L': [['R'], ['|RB']],
-      'Flux R': [['B'], ['|RB']],
-      Switchboard: [['|RB', '>RG', '>BG'], ['G']],
-      Reactor: [['V'], ['G']],
-      Coupler: [['>RB', '>BR'], ['=RB']],
-      Release: [['=RB'], ['>RB', '>BR']],
-    }
-    const [ins, outs] = shapes[name] || [[], [laws[name].signature('R', 'B')]]
+    const [ins, outs] = partShape(name)
     return {
       title: name + ' · Example',
       help: captions[name],

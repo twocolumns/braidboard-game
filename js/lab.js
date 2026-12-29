@@ -194,7 +194,15 @@ function board(title, tip, build) {
       m.tag = String.fromCharCode(65 + list.filter((a) => a.test && a.id < m.id).length)
     if (m.bind != null) m.tag = list[m.bind].tag
   }
-  catalog.push({ title, tip, list, links, law, goal: goal.type })
+  catalog.push({
+    title,
+    tip,
+    list,
+    links,
+    supply: list.filter((m) => m.source).map((m) => m.outputs[0]),
+    goals: [goal.type],
+    laws: law ? [law] : [],
+  })
 }
 // Each link transmits its type, expression, and set of free test feeds.
 // Only the corresponding binder removes a free feed. Receivers require closure.

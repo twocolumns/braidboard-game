@@ -1,4 +1,5 @@
-// Build receives a sequent and an optional axiom name. No reference edges or hints.
+// Build receives the supplies, the goals and the violet hardware on offer.
+// No reference edges or hints.
 const machines = {
   Braider: [2, 1],
   Unbraider: [1, 2],
@@ -15,19 +16,15 @@ const machines = {
   Test: [0, 1],
 }
 function challenge(i) {
-  const b = catalog[i - 9]
-  if (b)
-    return {
-      title: b.title,
-      law: b.law,
-      supply: b.list.filter((m) => m.source).map((m) => m.outputs[0]),
-      goals: [b.goal],
-    }
-  const rows = levels[i][2].split(' / ').map((r) => r.split(' '))
+  const { title, tip, laws, supply, goals, layout } = levels[i]
+  if (!layout) return { title, tip, laws, supply, goals }
+  const rows = layout.split(' / ').map((r) => r.split(' '))
   const conv = (t) => (typeof t === 'string' ? t : and(...t.map(conv)))
   const read = (c) => conv(parse(c.length === 1 ? c : '(' + c + ')'))
   return {
-    title: levels[i][0],
+    title,
+    tip,
+    laws,
     supply: [
       ...rows[0].map(read),
       ...rows
@@ -177,7 +174,7 @@ function derive(spec, state) {
         }
         break
       default:
-        if (m.name !== spec.law || !laws[m.name]) throw Error('Unavailable component.')
+        if (!spec.laws?.includes(m.name) || !laws[m.name]) throw Error('Unavailable component.')
         give(
           laws[m.name].signature(...m.params),
           '(' + m.name.toLowerCase() + ' ' + m.params.map(formula).join(' ') + ')',

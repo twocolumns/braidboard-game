@@ -7,7 +7,7 @@
     name="viewport"
     content="width=device-width,initial-scale=1,viewport-fit=cover"
   /><title>Braidboard • Circuit puzzles</title>
-  <meta name="description" content="Route the signal and light the circuit. 40 logic puzzle boards, a hands-on learning path and a new daily puzzle. Free, offline and private." />
+  <meta name="description" content="Route the signal and light the circuit. 70 logic puzzle boards, a hands-on learning path and a new daily puzzle. Free, offline and private." />
   <meta name="theme-color" content="#0e151e" /><link rel="icon" href="assets/images/icon.svg" /><link
     rel="apple-touch-icon"
     href="assets/images/icon192.png"
@@ -61,12 +61,12 @@
   <div id="home" hidden></div>
   <main>
     <section>
-      <button data-i="left" aria-label="Previous board" onclick="start(n - 1)"></button>
+      <button data-i="left" aria-label="Previous board" onclick="stepBoard(-1)"></button>
       <div>
         <small id="count"></small>
         <h1></h1>
       </div>
-      <button data-i="right" aria-label="Next board" onclick="start(n + 1)"></button>
+      <button data-i="right" aria-label="Next board" onclick="stepBoard(1)"></button>
     </section>
     <nav aria-label="Board controls">
       <button aria-label="Zoom out" data-i="minus" onclick="zoom(1 / 1.35)"></button
